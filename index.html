@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DJ Studio Universal</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <canvas id="bgFx"></canvas>
+
+    <div class="app" id="app">
+
+        <header>
+            <h1>🎧 DJ Studio Universal</h1>
+            <p>Mixer de dois decks — Slowed, Nightcore, EQ, reverb, echo e crossfader.</p>
+        </header>
+
+        <main class="mixer-grid">
+
+            <!-- DECK A -->
+            <section class="deck deck-a" id="deckA"></section>
+
+            <!-- CENTRO: crossfader + master -->
+            <section class="center-console">
+
+                <canvas id="visualizerA" class="mini-visualizer" width="220" height="60"></canvas>
+                <canvas id="visualizerB" class="mini-visualizer" width="220" height="60"></canvas>
+
+                <div class="crossfader-block">
+
+                    <div class="crossfader-labels">
+                        <span>A</span>
+                        <span>CROSSFADER</span>
+                        <span>B</span>
+                    </div>
+
+                    <input
+                        type="range"
+                        id="crossfader"
+                        min="0"
+                        max="1"
+                        step="0.01"
+                        value="0.5">
+
+                </div>
+
+            </section>
+
+            <!-- DECK B -->
+            <section class="deck deck-b" id="deckB"></section>
+
+        </main>
+
+        <footer>
+            <p class="footer-note">
+                Reprodução via Web Audio API + Signalsmith Stretch — dois decks independentes, misturados pelo crossfader.
+            </p>
+        </footer>
+
+    </div>
+
+    <script type="module" src="script.js"></script>
+
+</body>
+</html>
